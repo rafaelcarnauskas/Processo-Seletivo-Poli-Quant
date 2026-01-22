@@ -75,9 +75,10 @@ def trade(tickers, df):
         NUM_TRADING  = 0 #conta a quantidade de alocações antes de fechar a posição
         retorno = 0 #equity = valor em caixa + valor em ações (tanto que podem ser vendidas quanto as que devem ser compradas)
 
-        for i in range(1458, len(df)):
-            price1 = df[pair1].iloc[i]
-            price2 = df[pair2].iloc[i]
+        for i in range(1458, len(df)-1):
+            #ao identificar o preço anômalo no período i, opera no período i+1
+            price1 = df[pair1].iloc[i+1] if (df[pair1].iloc[i+1]) else 0
+            price2 = df[pair2].iloc[i+1] if (df[pair2].iloc[i+1]) else 0
             beta   = pair_dict['betas'][i-1458]
             zscore = pair_dict['zscores'][i-1458] #pega o valor atual
             cash_free = MAX_EXPOSURE*cash #caixa livre para uso em alocações
